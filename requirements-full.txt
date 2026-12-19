@@ -1,0 +1,6 @@
+# 生产形态可选依赖：按需安装后切换 .env 中的后端即可，无需改代码
+FlagEmbedding>=1.2.10      # bge-m3 向量化 / bge-reranker-v2-m3 精排
+pymilvus>=2.4              # Milvus 向量库
+pymupdf>=1.24              # PDF 解析
+python-docx>=1.1           # DOCX 解析
+ragas>=0.1.9               # 评测（可选，内置指标不依赖）

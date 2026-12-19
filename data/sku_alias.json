@@ -1,0 +1,8 @@
+{
+  "SKU-IP17-256": ["iPhone 17 256GB", "iPhone 17", "iPhone17", "苹果17", "ip17", "苹果 17 256g"],
+  "SKU-IP17-512": ["iPhone 17 512GB", "iPhone17 512G", "苹果17 512g"],
+  "SKU-MI14-256": ["小米14", "小米 14", "Xiaomi 14", "mi14"],
+  "SKU-RK70-512": ["Redmi K70", "红米K70", "K70", "redmi k70 512g"],
+  "SKU-MATE60P-512": ["华为Mate 60 Pro", "华为 Mate60 Pro", "Mate 60 Pro", "mate60pro", "华为mate60"],
+  "SKU-MBA-M3-13": ["MacBook Air M3", "MacBook Air", "macbook air m3", "mba m3", "苹果笔记本"]
+}

@@ -1,0 +1,106 @@
+{
+  "generated_at": "2026-12-19T13:30:55",
+  "note": "公开来源原文存档；知识库语料为在此基础上人工校对的结构化摘要，摘要文件见 data/corpus。",
+  "sources": [
+    {
+      "id": "samr-7day-return",
+      "url": "https://www.gov.cn/gongbao/content/2017/content_5216437.htm",
+      "used_for": "KB-001 / KB-002 / KB-003 / KB-004 / KB-006 / KB-026：七日无理由退货规则",
+      "fetched_at": "2026-12-19T13:30:50",
+      "status": 200,
+      "bytes": 44001,
+      "file": "data\\raw\\samr-7day-return.html",
+      "error": ""
+    },
+    {
+      "id": "advertising-law",
+      "url": "https://scjgj.beijing.gov.cn/cxfw/flfgcxfw/ggl/202204/t20220401_2646388.html",
+      "used_for": "KB-018 / KB-019：广告法第九条、第十七条等合规条款",
+      "fetched_at": "2026-12-19T13:30:50",
+      "status": 200,
+      "bytes": 238475,
+      "file": "data\\raw\\advertising-law.html",
+      "error": ""
+    },
+    {
+      "id": "three-guarantees",
+      "url": "https://www.samr.gov.cn/cms_files/filemanager/1647978232/attach/20239/b8b33ac5e321428dac49f961acb139b0.pdf",
+      "used_for": "KB-005：部分商品修理更换退货责任规定",
+      "fetched_at": "2026-12-19T13:30:51",
+      "status": 200,
+      "bytes": 402286,
+      "file": "data\\raw\\three-guarantees.pdf",
+      "error": ""
+    },
+    {
+      "id": "apple-iphone17-specs",
+      "url": "https://www.apple.com.cn/iphone-17/specs/",
+      "used_for": "参数库 iPhone 17：屏幕、重量、容量、芯片、续航、充电、防水",
+      "fetched_at": "2026-12-19T13:30:51",
+      "status": 200,
+      "bytes": 240032,
+      "file": "data\\raw\\apple-iphone17-specs.html",
+      "error": ""
+    },
+    {
+      "id": "apple-macbook-air-specs",
+      "url": "https://www.apple.com.cn/macbook-air/specs/",
+      "used_for": "参数库 MacBook Air M3：屏幕、重量、电池、充电",
+      "fetched_at": "2026-12-19T13:30:51",
+      "status": 200,
+      "bytes": 307249,
+      "file": "data\\raw\\apple-macbook-air-specs.html",
+      "error": ""
+    },
+    {
+      "id": "xiaomi-14-specs",
+      "url": "https://www.mi.com/xiaomi-14/specs",
+      "used_for": "参数库 小米14：屏幕、重量、电池、充电、处理器",
+      "fetched_at": "2026-12-19T13:30:52",
+      "status": 200,
+      "bytes": 207534,
+      "file": "data\\raw\\xiaomi-14-specs.html",
+      "error": ""
+    },
+    {
+      "id": "redmi-k70-specs",
+      "url": "https://www.mi.com/redmi-k70/specs",
+      "used_for": "参数库 Redmi K70：屏幕、电池、充电、处理器",
+      "fetched_at": "2026-12-19T13:30:52",
+      "status": 200,
+      "bytes": 207312,
+      "file": "data\\raw\\redmi-k70-specs.html",
+      "error": ""
+    },
+    {
+      "id": "huawei-mate60pro-specs",
+      "url": "https://consumer.huawei.com/cn/phones/mate60-pro/specs/",
+      "used_for": "参数库 华为 Mate 60 Pro：屏幕、重量、电池、充电、防水",
+      "fetched_at": "2026-12-19T13:30:52",
+      "status": 200,
+      "bytes": 353585,
+      "file": "data\\raw\\huawei-mate60pro-specs.html",
+      "error": ""
+    },
+    {
+      "id": "jd-help-center",
+      "url": "https://help.jd.com/",
+      "used_for": "KB-008 / KB-011 / KB-014 / KB-025：平台公开帮助中心规则摘要",
+      "fetched_at": "2026-12-19T13:30:54",
+      "status": 200,
+      "bytes": 181,
+      "file": "data\\raw\\jd-help-center.html",
+      "error": ""
+    },
+    {
+      "id": "tmall-help-center",
+      "url": "https://helpcenter.tmall.com/",
+      "used_for": "KB-007 / KB-009 / KB-012 / KB-013 / KB-017 / KB-021 / KB-024：平台公开规则摘要",
+      "fetched_at": "2026-12-19T13:30:54",
+      "status": 0,
+      "bytes": 0,
+      "file": "",
+      "error": "HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\n"
+    }
+  ]
+}

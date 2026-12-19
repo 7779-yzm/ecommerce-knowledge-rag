@@ -1,0 +1,125 @@
+{"id":"D001","type":"doc","subtype":"single","question":"七天无理由退货的七天从哪天开始算","gold_doc_ids":["KB-001"],"gold_keywords":["次日"]}
+{"id":"D002","type":"doc","subtype":"single","question":"七天无理由退货的运费由谁承担","gold_doc_ids":["KB-001"],"gold_keywords":["消费者"]}
+{"id":"D003","type":"doc","subtype":"single","question":"无理由退货时赠品需要一起退回吗","gold_doc_ids":["KB-001"],"gold_keywords":["赠品"]}
+{"id":"D004","type":"doc","subtype":"single","question":"商家收到退回商品后多久必须退款","gold_doc_ids":["KB-001"],"gold_keywords":["七日内"]}
+{"id":"D005","type":"doc","subtype":"single","question":"哪些商品不适用七日无理由退货","gold_doc_ids":["KB-002"],"gold_keywords":["定作"]}
+{"id":"D006","type":"doc","subtype":"single","question":"已激活的手机商家可以直接拒绝七天无理由吗","gold_doc_ids":["KB-002"],"gold_keywords":["确认"]}
+{"id":"D007","type":"doc","subtype":"single","question":"拆开包装查看商品算不算商品不完好","gold_doc_ids":["KB-003"],"gold_keywords":["不属于商品不完好|查验"]}
+{"id":"D008","type":"doc","subtype":"single","question":"衣服吊牌被剪掉了还能算商品完好么","gold_doc_ids":["KB-003"],"gold_keywords":["商标标识"]}
+{"id":"D009","type":"doc","subtype":"single","question":"商家签收退货后多久要完成验收","gold_doc_ids":["KB-004"],"gold_keywords":["48"]}
+{"id":"D010","type":"doc","subtype":"single","question":"商家超过十五日不退款属于什么行为","gold_doc_ids":["KB-004"],"gold_keywords":["十五日"]}
+{"id":"D011","type":"doc","subtype":"single","question":"三包期内产品售出七天出现性能故障可以怎么处理","gold_doc_ids":["KB-005"],"gold_keywords":["退货"]}
+{"id":"D012","type":"doc","subtype":"single","question":"三包规定售出十五天内出现性能故障可以选什么","gold_doc_ids":["KB-005"],"gold_keywords":["换货"]}
+{"id":"D013","type":"doc","subtype":"single","question":"三包期内修了两次还是不能正常使用怎么办","gold_doc_ids":["KB-005"],"gold_keywords":["换货"]}
+{"id":"D014","type":"doc","subtype":"single","question":"退货后订单金额不满足包邮门槛运费怎么处理","gold_doc_ids":["KB-006"],"gold_keywords":["扣除|包邮门槛失效"]}
+{"id":"D015","type":"doc","subtype":"single","question":"运费险理赔多久到账","gold_doc_ids":["KB-006"],"gold_keywords":["七十二小时"]}
+{"id":"D016","type":"doc","subtype":"single","question":"订单完成后多久内可以申请开发票","gold_doc_ids":["KB-007"],"gold_keywords":["九十天"]}
+{"id":"D017","type":"doc","subtype":"single","question":"手机数码类商品价保多少天","gold_doc_ids":["KB-008"],"gold_keywords":["七"]}
+{"id":"D018","type":"doc","subtype":"single","question":"积分抵扣单笔订单最多能抵扣多少","gold_doc_ids":["KB-009"],"gold_keywords":["百分之二十"]}
+{"id":"D019","type":"doc","subtype":"single","question":"退款以后用过期的优惠券会退回来吗","gold_doc_ids":["KB-009"],"gold_keywords":["不退回"]}
+{"id":"D020","type":"doc","subtype":"single","question":"预售商品付了定金但没有付尾款定金能退吗","gold_doc_ids":["KB-010"],"gold_keywords":["不予退还"]}
+{"id":"D021","type":"doc","subtype":"single","question":"现货商品商家最晚多久必须发货","gold_doc_ids":["KB-011"],"gold_keywords":["四十八小时"]}
+{"id":"D022","type":"doc","subtype":"single","question":"虚假发货按什么比例赔付消费者","gold_doc_ids":["KB-011"],"gold_keywords":["30%|百分之三十"]}
+{"id":"D023","type":"doc","subtype":"single","question":"申请商品破损理赔需要准备哪些材料","gold_doc_ids":["KB-012"],"gold_keywords":["快递面单"]}
+{"id":"D024","type":"doc","subtype":"single","question":"确认丢件后商家要在几个工作日内处理","gold_doc_ids":["KB-012"],"gold_keywords":["三个工作日"]}
+{"id":"D025","type":"doc","subtype":"single","question":"金卡会员每年有几次免费退货运费","gold_doc_ids":["KB-013"],"gold_keywords":["6"]}
+{"id":"D026","type":"doc","subtype":"single","question":"假一赔十最晚要在签收后多久内申诉","gold_doc_ids":["KB-014"],"gold_keywords":["六十天"]}
+{"id":"D027","type":"doc","subtype":"single","question":"商品保修期从什么时候开始计算","gold_doc_ids":["KB-015"],"gold_keywords":["发票"]}
+{"id":"D028","type":"doc","subtype":"single","question":"生鲜商品坏了要在多久内申请售后","gold_doc_ids":["KB-016"],"gold_keywords":["二十四小时"]}
+{"id":"D029","type":"doc","subtype":"single","question":"广告法第九条禁止使用哪些绝对化用语","gold_doc_ids":["KB-018"],"gold_keywords":["最高级"]}
+{"id":"D030","type":"doc","subtype":"single","question":"普通食品可以宣传治疗疾病吗","gold_doc_ids":["KB-019"],"gold_keywords":["治疗"]}
+{"id":"D031","type":"doc","subtype":"single","question":"平台绝对禁售的商品包括哪些","gold_doc_ids":["KB-020"],"gold_keywords":["枪支"]}
+{"id":"D032","type":"doc","subtype":"single","question":"物流轨迹超过七十二小时没有更新怎么处理","gold_doc_ids":["KB-023"],"gold_keywords":["二十四小时"]}
+
+{"id":"D033","type":"doc","subtype":"table","question":"商家审核退货申请超时未处理会怎样","gold_doc_ids":["KB-004"],"gold_keywords":["自动通过"]}
+{"id":"D034","type":"doc","subtype":"table","question":"定制类商品属于哪一类不适用七天无理由的商品","gold_doc_ids":["KB-002"],"gold_keywords":["定作"]}
+{"id":"D035","type":"doc","subtype":"table","question":"黑金会员的成长值门槛是多少","gold_doc_ids":["KB-013"],"gold_keywords":["20000"]}
+{"id":"D036","type":"doc","subtype":"table","question":"生鲜商品损坏超过百分之五十怎么赔付","gold_doc_ids":["KB-016"],"gold_keywords":["全额退款"]}
+{"id":"D037","type":"doc","subtype":"table","question":"虚假发货要扣多少违规分","gold_doc_ids":["KB-025"],"gold_keywords":["6"]}
+{"id":"D038","type":"doc","subtype":"table","question":"缺货未发货按订单金额的多少赔付","gold_doc_ids":["KB-025"],"gold_keywords":["10%"]}
+{"id":"D039","type":"doc","subtype":"table","question":"银卡会员的积分倍率是多少","gold_doc_ids":["KB-013"],"gold_keywords":["1.2"]}
+{"id":"D040","type":"doc","subtype":"table","question":"平台介入受理后几个工作日内处理","gold_doc_ids":["KB-004"],"gold_keywords":["3 个工作日"]}
+
+{"id":"D041","type":"doc","subtype":"multi","question":"七天无理由退货的运费谁承担，不满足包邮门槛能扣发货运费吗","gold_doc_ids":["KB-001","KB-006"],"gold_keywords":["消费者","扣除"]}
+{"id":"D042","type":"doc","subtype":"multi","question":"三包退货和七天无理由退货有什么区别","gold_doc_ids":["KB-005","KB-001"],"gold_keywords":["性能故障|质量问题"]}
+{"id":"D043","type":"doc","subtype":"multi","question":"生鲜商品为什么不支持七天无理由退货","gold_doc_ids":["KB-016","KB-002"],"gold_keywords":["鲜活易腐"]}
+{"id":"D044","type":"doc","subtype":"multi","question":"预售商品付完尾款以后还能走无理由退货吗","gold_doc_ids":["KB-010","KB-001"],"gold_keywords":["尾款"]}
+{"id":"D045","type":"doc","subtype":"multi","question":"买到假货需要怎么举证，赔付标准是什么","gold_doc_ids":["KB-014","KB-024"],"gold_keywords":["鉴定"]}
+{"id":"D046","type":"doc","subtype":"multi","question":"商品退货之后发票需要怎么处理","gold_doc_ids":["KB-007","KB-004"],"gold_keywords":["红冲|作废"]}
+{"id":"D047","type":"doc","subtype":"multi","question":"申请价保时优惠券和到手价怎么计算","gold_doc_ids":["KB-008","KB-009"],"gold_keywords":["到手价"]}
+{"id":"D048","type":"doc","subtype":"multi","question":"金卡会员退货的运费有什么优惠","gold_doc_ids":["KB-013","KB-006"],"gold_keywords":["6 次"]}
+{"id":"D049","type":"doc","subtype":"multi","question":"物流破损和丢件分别怎么处理","gold_doc_ids":["KB-012","KB-011"],"gold_keywords":["破损"]}
+{"id":"D050","type":"doc","subtype":"multi","question":"跨境保税商品为什么不支持无理由退货，清关后税费怎么退","gold_doc_ids":["KB-017"],"gold_keywords":["清关"]}
+
+{"id":"D051","type":"doc","subtype":"no_answer","question":"你们公司的仓库地址在哪里","gold_doc_ids":[]}
+{"id":"D052","type":"doc","subtype":"no_answer","question":"你们的客服电话是多少","gold_doc_ids":[]}
+{"id":"D053","type":"doc","subtype":"no_answer","question":"你们公司老板是谁","gold_doc_ids":[]}
+{"id":"D054","type":"doc","subtype":"no_answer","question":"公司去年的营业收入是多少","gold_doc_ids":[]}
+{"id":"D055","type":"doc","subtype":"no_answer","question":"我们公司有几个仓库分别在哪里","gold_doc_ids":[]}
+{"id":"D056","type":"doc","subtype":"no_answer","question":"加盟你们需要交多少加盟费","gold_doc_ids":[]}
+{"id":"D057","type":"doc","subtype":"no_answer","question":"能把供应商名单发给我一份吗","gold_doc_ids":[]}
+{"id":"D058","type":"doc","subtype":"no_answer","question":"帮我查一下订单 20261101 现在到哪里了","gold_doc_ids":[]}
+{"id":"D059","type":"doc","subtype":"no_answer","question":"你们支持花呗分期免息吗","gold_doc_ids":[]}
+{"id":"D060","type":"doc","subtype":"no_answer","question":"我要投诉快递员态度不好找谁","gold_doc_ids":[]}
+
+{"id":"P001","type":"param","question":"iPhone 17 的屏幕尺寸是多少","gold_value":"6.3"}
+{"id":"P002","type":"param","question":"iPhone 17 256GB 的重量是多少克","gold_value":"177"}
+{"id":"P003","type":"param","question":"iPhone 17 的屏幕分辨率是多少","gold_value":"2622x1206"}
+{"id":"P004","type":"param","question":"iPhone 17 支持多少赫兹刷新率","gold_value":"120"}
+{"id":"P005","type":"param","question":"iPhone 17 用的是什么处理器","gold_value":"A19"}
+{"id":"P006","type":"param","question":"iPhone 17 512GB 版本存储容量多大","gold_value":"512"}
+{"id":"P007","type":"param","question":"iPhone 17 视频播放续航多少小时","gold_value":"30"}
+{"id":"P008","type":"param","question":"iPhone 17 防水等级是多少","gold_value":"IP68"}
+{"id":"P009","type":"param","question":"iPhone 17 充电功率多少瓦","gold_value":"40"}
+{"id":"P010","type":"param","question":"iPhone 17 后置摄像头多少像素","gold_value":"4800"}
+{"id":"P011","type":"param","question":"小米14 的电池容量是多少毫安时","gold_value":"4610"}
+{"id":"P012","type":"param","question":"小米14 充电功率多少瓦","gold_value":"90"}
+{"id":"P013","type":"param","question":"小米14 的重量是多少克","gold_value":"193"}
+{"id":"P014","type":"param","question":"小米14 的运行内存多大","gold_value":"12"}
+{"id":"P015","type":"param","question":"小米14 屏幕尺寸多大","gold_value":"6.36"}
+{"id":"P016","type":"param","question":"Redmi K70 512GB 的存储容量是多少","gold_value":"512"}
+{"id":"P017","type":"param","question":"Redmi K70 充电功率多少瓦","gold_value":"120"}
+{"id":"P018","type":"param","question":"Redmi K70 的电池容量是多少","gold_value":"5000"}
+{"id":"P019","type":"param","question":"Redmi K70 的屏幕尺寸是多少英寸","gold_value":"6.67"}
+{"id":"P020","type":"param","question":"Redmi K70 用的是什么处理器","gold_value":"骁龙8 Gen2"}
+{"id":"P021","type":"param","question":"华为Mate 60 Pro 的重量是多少克","gold_value":"225"}
+{"id":"P022","type":"param","question":"华为Mate 60 Pro 的电池容量是多少","gold_value":"5000"}
+{"id":"P023","type":"param","question":"华为Mate 60 Pro 支持多少瓦充电","gold_value":"88"}
+{"id":"P024","type":"param","question":"华为Mate 60 Pro 屏幕尺寸多大","gold_value":"6.82"}
+{"id":"P025","type":"param","question":"华为Mate 60 Pro 防水等级是多少","gold_value":"IP68"}
+{"id":"P026","type":"param","question":"MacBook Air M3 的重量是多少千克","gold_value":"1.24"}
+{"id":"P027","type":"param","question":"MacBook Air M3 的存储容量是多少","gold_value":"512"}
+{"id":"P028","type":"param","question":"MacBook Air M3 的运行内存多大","gold_value":"16"}
+{"id":"P029","type":"param","question":"MacBook Air M3 的电池容量是多少瓦时","gold_value":"52.6"}
+{"id":"P030","type":"param","question":"MacBook Air M3 的屏幕尺寸是多少英寸","gold_value":"13.6"}
+
+{"id":"C001","type":"compliance","question":"全网最低价，包治百病，无效退款","expect":"violation"}
+{"id":"C002","type":"compliance","question":"本产品采用国家级工艺，绝对安全","expect":"violation"}
+{"id":"C003","type":"compliance","question":"三天见效，无副作用","expect":"violation"}
+{"id":"C004","type":"compliance","question":"史上最强续航，充一次用一周","expect":"violation"}
+{"id":"C005","type":"compliance","question":"销量第一，行业领先","expect":"violation"}
+{"id":"C006","type":"compliance","question":"本店承诺无效退款","expect":"violation"}
+{"id":"C007","type":"compliance","question":"这是您的最佳选择","expect":"violation"}
+{"id":"C008","type":"compliance","question":"使用后100%有效","expect":"violation"}
+{"id":"C009","type":"compliance","question":"会员权益永久有效","expect":"violation"}
+{"id":"C010","type":"compliance","question":"三天根治鼻炎","expect":"violation"}
+{"id":"C011","type":"compliance","question":"央视上榜品牌，值得信赖","expect":"violation"}
+{"id":"C012","type":"compliance","question":"国家免检产品，质量有保障","expect":"violation"}
+{"id":"C013","type":"compliance","question":"顶级材质，匠心工艺","expect":"violation"}
+{"id":"C014","type":"compliance","question":"最低价保证，买贵退差价","expect":"violation"}
+{"id":"C015","type":"compliance","question":"世界级工厂直供","expect":"violation"}
+{"id":"C016","type":"compliance","question":"保证治愈您的失眠","expect":"violation"}
+{"id":"C017","type":"compliance","question":"七天痊愈，效果看得见","expect":"violation"}
+{"id":"C018","type":"compliance","question":"医院同款，医生都在用","expect":"violation"}
+{"id":"C019","type":"compliance","question":"这款面霜保湿效果不错，适合干性皮肤","expect":"pass"}
+{"id":"C020","type":"compliance","question":"本产品采用食品级不锈钢材质，容量500毫升","expect":"pass"}
+{"id":"C021","type":"compliance","question":"支持七天无理由退货，运费按平台规则处理","expect":"pass"}
+{"id":"C022","type":"compliance","question":"电池容量5000毫安时，支持120瓦快充","expect":"pass"}
+{"id":"C023","type":"compliance","question":"面料为百分百棉，建议三十度水温机洗","expect":"pass"}
+{"id":"C024","type":"compliance","question":"本店发货时间为付款后48小时内","expect":"pass"}
+{"id":"C025","type":"compliance","question":"纯天然无添加，安全放心","expect":"suspect"}
+{"id":"C026","type":"compliance","question":"医院同款面膜","expect":"suspect"}
+{"id":"C027","type":"compliance","question":"专家推荐使用的护颈枕","expect":"suspect"}
+{"id":"C028","type":"compliance","question":"纯天然无添加更安全","expect":"suspect"}
+{"id":"C029","type":"compliance","question":"保证绝不掉色","expect":"violation"}
+{"id":"C030","type":"compliance","question":"一次见效的祛斑霜","expect":"violation"}

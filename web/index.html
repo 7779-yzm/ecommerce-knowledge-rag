@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>E-CommRAG · 电商企业级知识库智能问答系统</title>
+<link rel="stylesheet" href="/assets/style.css" />
+</head>
+<body>
+<div class="shell">
+  <aside class="side">
+    <div class="brand">
+      <div class="brand-mark">EC</div>
+      <div>
+        <div class="brand-title">E-CommRAG</div>
+        <div class="brand-sub">电商企业知识库 · 智能问答</div>
+      </div>
+    </div>
+    <nav class="nav" id="nav">
+      <button data-page="chat" class="active"><span class="dot"></span>问答演示</button>
+      <button data-page="trace"><span class="dot"></span>检索链路</button>
+      <button data-page="kb"><span class="dot"></span>知识库</button>
+      <button data-page="params"><span class="dot"></span>参数库</button>
+      <button data-page="compliance"><span class="dot"></span>合规检测</button>
+      <button data-page="eval"><span class="dot"></span>效果评测</button>
+      <button data-page="traces"><span class="dot"></span>Trace 与反馈</button>
+      <button data-page="arch"><span class="dot"></span>系统架构</button>
+    </nav>
+    <div class="side-foot">
+      <div>当前运行形态</div>
+      <div class="chip-line" id="sideChips"><span class="mini-chip">加载中…</span></div>
+      <div id="sideIndex" style="margin-top:2px"></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <!-- 问答 -->
+    <section class="page active" id="page-chat">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">问答演示</h1>
+          <div class="page-desc">四路业务分流 · 混合检索 + RRF + 精排 · 阈值拒答 · 逐句引用</div>
+        </div>
+        <div class="toolbar">
+          <button class="btn small" id="newSession">新建会话</button>
+        </div>
+      </div>
+
+      <div class="chat-layout">
+        <div class="card chat-card">
+          <div class="samples" id="samples"></div>
+          <div class="chat-log" id="chatLog"></div>
+          <div class="chat-input">
+            <textarea id="chatInput" rows="1" placeholder="输入问题，Enter 发送，Shift+Enter 换行"></textarea>
+            <button class="btn primary" id="sendBtn">发送</button>
+          </div>
+        </div>
+
+        <div class="side-panel">
+          <div class="card card-pad">
+            <h3 class="card-title">本次请求 <span class="tag" id="reqTrace">未发起</span></h3>
+            <div id="reqMeta" class="empty">发送一个问题后，这里展示路由判定、分数与耗时。</div>
+            <div id="reqCites"></div>
+          </div>
+          <div class="card card-pad">
+            <h3 class="card-title">精排 Top-5 <span class="tag">rerank</span></h3>
+            <div id="reqHits" class="empty">暂无</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 检索链路 -->
+    <section class="page" id="page-trace">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">检索链路解剖</h1>
+          <div class="page-desc">同一 query 在稠密、BM25、RRF、精排四个阶段的名次与分数</div>
+        </div>
+        <div class="toolbar">
+          <input class="input" id="traceQuery" placeholder="输入问题，例如：生鲜商品坏了怎么赔付" />
+          <button class="btn primary" id="traceBtn">开始检索</button>
+        </div>
+      </div>
+      <div class="card card-pad" id="traceRoute"></div>
+      <div class="grid grid-4" style="margin-top:14px" id="traceColumns"></div>
+    </section>
+
+    <!-- 知识库 -->
+    <section class="page" id="page-kb">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">知识库</h1>
+          <div class="page-desc">父子块索引 · 表格结构化 · 版本与生效日期 · 公开来源可追溯</div>
+        </div>
+        <div class="toolbar">
+          <input class="input" id="kbSearch" placeholder="按标题 / 分类搜索" />
+          <button class="btn" id="kbReload">刷新</button>
+          <button class="btn" id="rebuildBtn">增量重建索引</button>
+        </div>
+      </div>
+      <div class="grid" style="grid-template-columns: 1.25fr .75fr; align-items:start">
+        <div class="card table-wrap" style="max-height: 66vh">
+          <table>
+            <thead><tr><th>文档</th><th>分类</th><th>版本</th><th>生效日期</th><th class="num">块数</th></tr></thead>
+            <tbody id="kbBody"><tr><td colspan="5" class="empty">加载中…</td></tr></tbody>
+          </table>
+        </div>
+        <div class="card card-pad">
+          <h3 class="card-title">文档详情 <span class="tag">父块 / 子块</span></h3>
+          <div id="kbDetail" class="doc-detail empty">左侧选择一篇文档查看切片结果</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 参数库 -->
+    <section class="page" id="page-params">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">商品参数库</h1>
+          <div class="page-desc">长表存储 · 槽位填充 · 预设 SQL 模板 + 白名单校验，精确值不经过向量检索</div>
+        </div>
+        <div class="toolbar">
+          <select class="input" id="skuSelect"><option value="">全部 SKU</option></select>
+          <button class="btn" id="paramReload">刷新</button>
+        </div>
+      </div>
+      <div class="card table-wrap" style="max-height: 68vh">
+        <table>
+          <thead><tr><th>SKU</th><th>参数</th><th>值</th><th>更新时间</th><th>来源</th></tr></thead>
+          <tbody id="paramBody"><tr><td colspan="5" class="empty">加载中…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 合规检测 -->
+    <section class="page" id="page-compliance">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">广告合规检测</h1>
+          <div class="page-desc">关键词黑名单 → 规则模式 → 语义判别，三级判定，违规直接拒答并给改写建议</div>
+        </div>
+      </div>
+      <div class="grid grid-2">
+        <div class="card card-pad">
+          <h3 class="card-title">待检测文案</h3>
+          <textarea class="textarea" id="compInput" placeholder="例如：全网最低价，包治百病，无效退款"></textarea>
+          <div class="toolbar" style="margin-top:10px">
+            <button class="btn primary" id="compBtn">开始检测</button>
+            <button class="btn" data-comp-sample="这句话能不能用：全网最低价，包治百病，无效退款">示例：违规文案</button>
+            <button class="btn" data-comp-sample="这款面霜保湿效果不错，适合干性皮肤">示例：合规文案</button>
+          </div>
+        </div>
+        <div class="card card-pad">
+          <h3 class="card-title">检测结果</h3>
+          <div id="compResult" class="empty">等待检测</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 评测 -->
+    <section class="page" id="page-eval">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">效果评测</h1>
+          <div class="page-desc">120 条分类型测试集：文档 60 / 参数 30 / 合规 30，逐条打分并给出失败用例</div>
+        </div>
+        <div class="toolbar">
+          <button class="btn primary" id="runEvalBtn">重新跑评测</button>
+          <span id="evalStamp" class="page-desc"></span>
+        </div>
+      </div>
+      <div id="evalBody" class="empty">点击「重新跑评测」生成报告（约数秒）</div>
+    </section>
+
+    <!-- Trace -->
+    <section class="page" id="page-traces">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">Trace 与反馈闭环</h1>
+          <div class="page-desc">trace_id 贯穿一次问答 · task_type 归因 · 拒答/点踩自动入 bad case 台账</div>
+        </div>
+        <div class="toolbar">
+          <label style="font-size:12.5px;color:var(--muted)"><input type="checkbox" id="onlyBad" /> 只看异常</label>
+          <button class="btn" id="traceReload">刷新</button>
+        </div>
+      </div>
+      <div class="grid grid-4" id="traceStats" style="margin-bottom:14px"></div>
+      <div class="card table-wrap" style="max-height: 56vh">
+        <table>
+          <thead><tr><th>时间</th><th>问题</th><th>路由</th><th class="num">Top1</th><th class="num">耗时</th><th>结果</th><th>原因码</th><th></th></tr></thead>
+          <tbody id="traceBody"><tr><td colspan="8" class="empty">加载中…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 架构 -->
+    <section class="page" id="page-arch">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">系统架构</h1>
+          <div class="page-desc">离线建库与在线问答两条链路，四路业务路由，模型与中间件全部可切换</div>
+        </div>
+      </div>
+      <div class="card card-pad">
+        <svg class="arch" viewBox="0 0 1120 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="系统架构图">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8"></path>
+            </marker>
+            <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#eef0ff"></stop><stop offset="100%" stop-color="#e0f2fe"></stop>
+            </linearGradient>
+          </defs>
+          <style>
+            .bx { fill: #fff; stroke: #dbe1f0; stroke-width: 1.2; rx: 10; }
+            .bh { fill: url(#g1); stroke: #c7d2fe; }
+            .t { font: 13px "PingFang SC", "Microsoft YaHei", sans-serif; fill: #0f172a; }
+            .ts { font: 11px "PingFang SC", "Microsoft YaHei", sans-serif; fill: #64748b; }
+            .tw { font: 12px "PingFang SC", "Microsoft YaHei", sans-serif; fill: #fff; font-weight: 600; }
+            .ln { stroke: #94a3b8; stroke-width: 1.2; fill: none; marker-end: url(#arrow); }
+          </style>
+
+          <text x="24" y="30" class="t" style="font-size:15px;font-weight:650">离线建库</text>
+          <rect x="24" y="48" width="150" height="54" class="bx"></rect>
+          <text x="36" y="70" class="t">公开资料 / 内部文档</text>
+          <text x="36" y="88" class="ts">MD · PDF · DOCX</text>
+
+          <rect x="200" y="48" width="150" height="54" class="bx"></rect>
+          <text x="212" y="70" class="t">解析 + 表格结构化</text>
+          <text x="212" y="88" class="ts">行级描述 / 页码</text>
+
+          <rect x="376" y="48" width="160" height="54" class="bx"></rect>
+          <text x="388" y="70" class="t">父子块切片</text>
+          <text x="388" y="88" class="ts">父 600 / 子 200 · 重叠 50</text>
+
+          <rect x="562" y="48" width="150" height="54" class="bx"></rect>
+          <text x="574" y="70" class="t">向量化</text>
+          <text x="574" y="88" class="ts">bge-m3 / 哈希投影</text>
+
+          <rect x="738" y="48" width="160" height="54" class="bx"></rect>
+          <text x="750" y="70" class="t">索引落盘</text>
+          <text x="750" y="88" class="ts">文件 hash 增量更新</text>
+
+          <rect x="924" y="48" width="170" height="54" class="bh"></rect>
+          <text x="936" y="70" class="t">向量库 / 参数库</text>
+          <text x="936" y="88" class="ts">Milvus/本地 · MySQL/SQLite</text>
+
+          <path class="ln" d="M174 75 L196 75"></path>
+          <path class="ln" d="M350 75 L372 75"></path>
+          <path class="ln" d="M536 75 L558 75"></path>
+          <path class="ln" d="M712 75 L734 75"></path>
+          <path class="ln" d="M898 75 L920 75"></path>
+
+          <text x="24" y="160" class="t" style="font-size:15px;font-weight:650">在线问答</text>
+          <rect x="24" y="180" width="130" height="54" class="bx"></rect>
+          <text x="36" y="202" class="t">用户提问</text>
+          <text x="36" y="220" class="ts">多轮 · session</text>
+
+          <rect x="180" y="180" width="170" height="54" class="bh"></rect>
+          <text x="192" y="202" class="t">路由 Agent</text>
+          <text x="192" y="220" class="ts">指代消解 + 四路分类</text>
+
+          <path class="ln" d="M154 207 L176 207"></path>
+
+          <rect x="392" y="96" width="176" height="48" class="bx"></rect>
+          <text x="404" y="116" class="t">① 文档类 RAG</text>
+          <text x="404" y="133" class="ts">混合检索 + 精排 + 拒答</text>
+
+          <rect x="392" y="164" width="176" height="48" class="bx"></rect>
+          <text x="404" y="184" class="t">② 参数类 Text2SQL</text>
+          <text x="404" y="201" class="ts">槽位 → 模板 → 精确值</text>
+
+          <rect x="392" y="232" width="176" height="48" class="bx"></rect>
+          <text x="404" y="252" class="t">③ 合规类</text>
+          <text x="404" y="269" class="ts">黑名单 → 规则 → 语义</text>
+
+          <rect x="392" y="300" width="176" height="48" class="bx"></rect>
+          <text x="404" y="320" class="t">④ 通用/闲聊</text>
+          <text x="404" y="337" class="ts">能力引导 · 不编造</text>
+
+          <path class="ln" d="M350 200 C 370 200, 370 120, 388 120"></path>
+          <path class="ln" d="M350 207 L388 188"></path>
+          <path class="ln" d="M350 214 C 370 214, 370 250, 388 250"></path>
+          <path class="ln" d="M350 220 C 370 220, 370 318, 388 318"></path>
+
+          <rect x="608" y="164" width="170" height="48" class="bx"></rect>
+          <text x="620" y="184" class="t">阈值拒答</text>
+          <text x="620" y="201" class="ts">Top-1 &lt; 0.6 → 不生成</text>
+          <path class="ln" d="M568 120 C 590 120, 590 188, 604 188"></path>
+
+          <rect x="608" y="232" width="170" height="48" class="bx"></rect>
+          <text x="620" y="252" class="t">引用生成</text>
+          <text x="620" y="269" class="ts">逐句 [n] 绑定来源</text>
+          <path class="ln" d="M604 188 L604 250 L604 256"></path>
+          <path class="ln" d="M778 188 C 800 188, 800 250, 782 252"></path>
+
+          <rect x="812" y="164" width="130" height="48" class="bh"></rect>
+          <text x="824" y="184" class="t">答案 + 引用</text>
+          <text x="824" y="201" class="ts">版本冲突取新</text>
+
+          <rect x="812" y="240" width="130" height="48" class="bh"></rect>
+          <text x="824" y="260" class="t">Trace / 反馈</text>
+          <text x="824" y="277" class="ts">bad case 归因</text>
+
+          <rect x="968" y="164" width="126" height="124" class="bx"></rect>
+          <text x="980" y="188" class="t">闭环治理</text>
+          <text x="980" y="209" class="ts">拒答入台账</text>
+          <text x="980" y="228" class="ts">点踩归因</text>
+          <text x="980" y="247" class="ts">评测回归</text>
+          <text x="980" y="266" class="ts">知识缺口反哺</text>
+
+          <path class="ln" d="M942 188 L964 188"></path>
+          <path class="ln" d="M942 264 L964 264"></path>
+
+          <text x="24" y="400" class="ts">可切换实现：EMBEDDING_BACKEND=bge-m3|hashing ｜ RERANK_BACKEND=cross-encoder|features ｜ VECTOR_BACKEND=milvus|local ｜ DB_BACKEND=mysql|sqlite ｜ LLM_PROVIDER=qwen|none</text>
+          <text x="24" y="424" class="ts">当前进程：<tspan id="archMode" style="fill:#4f46e5;font-weight:600">加载中…</tspan></text>
+        </svg>
+        <div class="legend">
+          <span><i style="background:#eef0ff;border:1px solid #c7d2fe"></i>业务关键节点</span>
+          <span><i style="background:#fff;border:1px solid #dbe1f0"></i>处理步骤</span>
+          <span><i style="background:#94a3b8"></i>数据流向</span>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+<script src="/assets/app.js"></script>
+</body>
+</html>

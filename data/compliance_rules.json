@@ -1,0 +1,49 @@
+{
+  "blacklist": [
+    {"word": "最佳", "level": "high", "category": "极限词", "basis": "广告法第九条", "suggestion": "删除“最佳”，改为可验证的客观描述"},
+    {"word": "最好", "level": "high", "category": "极限词", "basis": "广告法第九条", "suggestion": "删除“最好”，改为具体卖点"},
+    {"word": "最低价", "level": "high", "category": "极限词", "basis": "广告法第九条", "suggestion": "改为“当前活动价 XX 元”"},
+    {"word": "最高级", "level": "high", "category": "极限词", "basis": "广告法第九条", "suggestion": "删除“最高级”"},
+    {"word": "国家级", "level": "high", "category": "绝对化用语", "basis": "广告法第九条", "suggestion": "删除“国家级”"},
+    {"word": "世界级", "level": "high", "category": "绝对化用语", "basis": "广告法第九条", "suggestion": "删除“世界级”"},
+    {"word": "顶级", "level": "high", "category": "极限词", "basis": "广告法第九条", "suggestion": "改为“高端”等非绝对化表述"},
+    {"word": "第一品牌", "level": "high", "category": "绝对化用语", "basis": "广告法第九条", "suggestion": "改为具体排名并注明来源"},
+    {"word": "全网最低", "level": "high", "category": "虚假比较", "basis": "广告法第四条、第九条", "suggestion": "删除比较性表述，标注实际价格"},
+    {"word": "销量第一", "level": "high", "category": "虚假比较", "basis": "广告法第九条", "suggestion": "改为具体销量数据并注明来源与统计周期"},
+    {"word": "绝对安全", "level": "high", "category": "绝对化承诺", "basis": "广告法第四条", "suggestion": "删除绝对化承诺"},
+    {"word": "100%有效", "level": "high", "category": "绝对化承诺", "basis": "广告法第四条", "suggestion": "删除效果保证，改为成分或检测说明"},
+    {"word": "永久有效", "level": "high", "category": "绝对化承诺", "basis": "广告法第四条", "suggestion": "改为明确的期限"},
+    {"word": "永不褪色", "level": "high", "category": "绝对化承诺", "basis": "广告法第四条", "suggestion": "改为“不易褪色”并注明测试条件"},
+    {"word": "无效退款", "level": "high", "category": "绝对化承诺", "basis": "广告法第四条", "suggestion": "删除无效退款承诺"},
+    {"word": "包治百病", "level": "high", "category": "医疗功效", "basis": "广告法第十七条", "suggestion": "普通商品不得宣称疾病治疗功能"},
+    {"word": "药到病除", "level": "high", "category": "医疗功效", "basis": "广告法第十七条", "suggestion": "删除医疗功效表述"},
+    {"word": "根治", "level": "high", "category": "医疗功效", "basis": "广告法第十七条", "suggestion": "删除“根治”等治疗性表述"},
+    {"word": "治愈", "level": "high", "category": "医疗功效", "basis": "广告法第十七条", "suggestion": "删除“治愈”等治疗性表述"},
+    {"word": "无副作用", "level": "high", "category": "医疗功效", "basis": "广告法第十七条", "suggestion": "删除“无副作用”承诺"},
+    {"word": "纯天然无添加", "level": "mid", "category": "易误解表述", "basis": "广告法第四条", "suggestion": "需提供检测依据，否则删除"},
+    {"word": "国家免检", "level": "high", "category": "权威背书", "basis": "广告法第九条", "suggestion": "删除“国家免检”"},
+    {"word": "央视上榜品牌", "level": "high", "category": "权威背书", "basis": "广告法第九条", "suggestion": "删除无法证实的背书"},
+    {"word": "终身免费", "level": "high", "category": "绝对化承诺", "basis": "广告法第四条", "suggestion": "改为明确的服务期限"},
+    {"word": "史上最强", "level": "high", "category": "极限词", "basis": "广告法第九条", "suggestion": "删除“史上最强”"},
+    {"word": "一次见效", "level": "high", "category": "功效承诺", "basis": "广告法第十七条", "suggestion": "删除时效性功效承诺"},
+    {"word": "立竿见影", "level": "high", "category": "功效承诺", "basis": "广告法第十七条", "suggestion": "删除即时见效承诺"}
+  ],
+  "patterns": [
+    {"id": "P01", "regex": "最(好|佳|低|高|强|先进|便宜|划算)", "level": "high", "category": "极限词", "basis": "广告法第九条", "suggestion": "删除最高级表述，改为客观描述"},
+    {"id": "P02", "regex": "(保证|承诺)[^。；，]{0,8}(治愈|根治|永不|绝不|百分百|100%)", "level": "high", "category": "绝对化承诺", "basis": "广告法第四条", "suggestion": "删除保证性承诺"},
+    {"id": "P03", "regex": "(三天|七天|一周|立刻|马上)[^。；，]{0,6}(见效|痊愈|变白|瘦)", "level": "high", "category": "功效承诺", "basis": "广告法第十七条", "suggestion": "删除时效性功效承诺"},
+    {"id": "P04", "regex": "(医院|医生|专家)[^。；，]{0,6}(同款|推荐|都在用)", "level": "mid", "category": "医疗暗示", "basis": "广告法第十七条", "suggestion": "删除医疗背书表述"},
+    {"id": "P05", "regex": "纯天然[^。；，]{0,4}(无添加|零添加)[^。；，]{0,6}(安全|放心)", "level": "mid", "category": "易误解表述", "basis": "广告法第四条", "suggestion": "改为提供检测依据的客观表述"},
+    {"id": "P06", "regex": "(行业|全国|全球|全网)[^。；，]{0,4}(第一|领先|最低|最强)", "level": "high", "category": "虚假比较", "basis": "广告法第九条", "suggestion": "改为具体数据并注明来源"},
+    {"id": "P07", "regex": "(减肥|丰胸|壮阳|祛斑)[^。；，]{0,6}(特效|神效|一次见效)", "level": "high", "category": "功效承诺", "basis": "广告法第十七条", "suggestion": "删除功效承诺"},
+    {"id": "P08", "regex": "(一次见效|立竿见影|立刻见效)[^。；，]{0,8}(祛斑|减肥|丰胸|壮阳|美白)", "level": "high", "category": "功效承诺", "basis": "广告法第十七条", "suggestion": "删除即时见效承诺"}
+  ],
+  "rewrites": {
+    "最佳": "较好", "最好": "较好", "最低价": "活动价", "最高级": "高阶", "国家级": "行业认可",
+    "世界级": "国际化", "顶级": "高端", "第一品牌": "知名品牌", "全网最低": "价格优惠",
+    "销量第一": "销量靠前", "绝对安全": "符合安全标准", "100%有效": "经检测有效",
+    "永久有效": "有效期见说明", "永不褪色": "不易褪色", "无效退款": "支持售后",
+    "包治百病": "日常护理", "药到病除": "辅助改善", "根治": "改善", "治愈": "缓解", "无副作用": "温和配方",
+    "史上最强": "性能较强", "纯天然无添加": "成分天然"
+  }
+}

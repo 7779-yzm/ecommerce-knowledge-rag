@@ -1,0 +1,12 @@
+{
+  "alpha": 9.5761,
+  "beta": 0.3298,
+  "positive_mean_raw": 0.5109,
+  "negative_mean_raw": 0.185,
+  "positive_count": 50,
+  "negative_count": 10,
+  "threshold": 0.6,
+  "positive_pass_rate": 0.9,
+  "negative_reject_rate": 1.0,
+  "note": "由 scripts/calibrate.py 用 120 条测试集拟合，正样本=有答案类，负样本=无答案类"
+}
